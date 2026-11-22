@@ -11,6 +11,7 @@ import (
 	"github.com/projectbluefin/chairlift/internal/autoupdate"
 	"github.com/projectbluefin/chairlift/internal/avatar"
 	"github.com/projectbluefin/chairlift/internal/capability"
+	"github.com/projectbluefin/chairlift/internal/firstrun"
 	"github.com/projectbluefin/chairlift/internal/gpu"
 	"github.com/projectbluefin/chairlift/internal/hardware"
 	"github.com/projectbluefin/chairlift/internal/homebrew"
@@ -93,5 +94,13 @@ func applyImageInfoOverride() {
 	// CHAIRLIFT_PIN_AVATAR_SEED fixes the placeholder avatar's colour.
 	if seed := os.Getenv("CHAIRLIFT_PIN_AVATAR_SEED"); seed != "" {
 		avatar.SetPlaceholderSeed(seed)
+	}
+
+	// $CHAIRLIFT_INTRO_VIDEO points the setup assistant's introduction video
+	// at a fixture. The Dakota harness masks /usr/share/chairlift with a
+	// read-only tmpfs, so a scenario cannot plant the media at the fixed path
+	// and must redirect the assistant instead.
+	if path := os.Getenv("CHAIRLIFT_INTRO_VIDEO"); path != "" {
+		firstrun.SetIntroVideoPath(path)
 	}
 }

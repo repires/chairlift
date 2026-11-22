@@ -105,7 +105,8 @@ not require a skill update, knowledge lookup, documentation tour, or new doc.
   `CHAIRLIFT_IMAGE_INFO`, `CHAIRLIFT_AUTO_UPDATES`, `CHAIRLIFT_GPU_VENDORS`,
   `CHAIRLIFT_OEM_HARDWARE`, `CHAIRLIFT_CAPABILITIES`,
   `CHAIRLIFT_STUB_PAUSED_UPDATES`, `CHAIRLIFT_PIN_CLOCK`,
-  `CHAIRLIFT_PIN_AVATAR_SEED`. Privileged helpers never trust these overrides.
+  `CHAIRLIFT_PIN_AVATAR_SEED`, `CHAIRLIFT_INTRO_VIDEO`. Privileged helpers
+  never trust these overrides.
 
 ## Scope, documentation, and delivery
 
