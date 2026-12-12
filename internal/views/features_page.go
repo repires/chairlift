@@ -339,7 +339,7 @@ func (uh *UserHome) buildBluefinGroups(page *adw.PreferencesPage) bool {
 	log.Printf("views: bluefin groups built variant=%s tag=%s channel=%s switchable=%v developer=%v dx_group=%v gaming_group=%v",
 		status.Variant, status.Tag, status.Channel,
 		status.CanSwitchTo != imageinfo.ChannelUnknown, status.Developer,
-		dxEnabled, gamingEnabled)
+		dxEnabled, gamingEnabled && pageview.ShowGamingGroup(status.Variant))
 
 	built := false
 	if gamingEnabled && pageview.ShowGamingGroup(status.Variant) {
