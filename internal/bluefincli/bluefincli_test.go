@@ -600,8 +600,8 @@ func TestStatusDistinguishesUpdatesFromMissingPackages(t *testing.T) {
 		t.Fatal(err)
 	}
 	state, err = Status()
-	if err != nil || state.PackagesInstalled || state.Enabled || !state.Configured {
-		t.Fatalf("missing packages still ready: %+v %v", state, err)
+	if err != nil || state.PackagesInstalled || !state.Enabled || !state.Configured {
+		t.Fatalf("missing packages turned switch off: %+v %v", state, err)
 	}
 }
 

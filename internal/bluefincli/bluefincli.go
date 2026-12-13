@@ -104,9 +104,11 @@ func (p locations) sourceLine() string {
 	return "test -f " + payload + " && source " + payload
 }
 
-// Status returns partial facts alongside errors; a failing Homebrew check or
-// missing owned payload can never turn into an enabled switch. The ephemeral
-// manifest checks the current embedded inventory, not an outdated disk copy.
+// Status returns partial facts alongside errors. Enabled tracks the persisted
+// Bash setting only (Configured with no problems); package state is reported
+// separately via PackagesInstalled, so a bundle change after an upgrade never
+// flips the switch off. The ephemeral manifest checks the current embedded
+// inventory, not an outdated disk copy.
 func Status() (State, error) {
 	var state State
 	p, err := paths()
@@ -143,7 +145,7 @@ func Status() (State, error) {
 		state.PackagesInstalled = installed(status)
 	}
 	err = errors.Join(problems...)
-	state.Enabled = state.Configured && state.PackagesInstalled && err == nil
+	state.Enabled = state.Configured && err == nil
 	return state, err
 }
 
