@@ -53,3 +53,6 @@ Thumbs.db
 
 # Python bytecode from running the behave suite in test/e2e/features
 __pycache__/
+
+# Operator-supplied setup intro video; ChairLift ships no media (see Makefile install).
+/data/chairlift/intro.mp4
